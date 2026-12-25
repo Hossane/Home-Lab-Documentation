@@ -1,4 +1,3 @@
-
 # Users and Groups
 
 ## Overview
@@ -16,13 +15,13 @@ different departments within the organization.
 
 ### User Organization
 
-| Department | Description |
-|---|---|
+| Department | Description                      |
+| ---------- | -------------------------------- |
 | Accounting | Finance and accounting employees |
-| HR | Human Resources employees |
-| IT | Information Technology employees |
-| Management | Management personnel |
-| Sales | Sales department employees |
+| HR         | Human Resources employees        |
+| IT         | Information Technology employees |
+| Management | Management personnel             |
+| Sales      | Sales department employees       |
 
 User accounts are organized into their respective
 departmental OUs under the Users OU.
@@ -32,11 +31,11 @@ departmental OUs under the Users OU.
 User accounts follow a consistent naming convention
 to simplify identification and administration.
 
-| Attribute | Format | Example |
-|---|---|---|
-| Username | First initial + last name | walterwhite |
-| Display Name | Firstname Lastname | Walter White |
-| Department | Department name | HR |
+| Attribute    | Format                | Example      |
+| ------------ | --------------------- | ------------ |
+| Username     | irst name + last name | walterwhite  |
+| Display Name | Firstname Lastname    | Walter White |
+| Department   | Department name       | HR           |
 
 ## Groups
 
@@ -50,13 +49,13 @@ Groups are maintained within the Groups OU.
 Security groups are used to assign permissions
 to shared resources and other network services.
 
-| Group | Purpose |
-|---|---|
+| Group         | Purpose                                               |
+| ------------- | ----------------------------------------------------- |
 | GG_Accounting | Assign permissions to Accounting department resources |
-| GG_HR | Assign permissions to HR department resources |
-| GG_IT | Assign permissions to IT department resources |
-| GG_Management | Assign permissions to Management resources |
-| GG_Sales | Assign permissions to Sales department resources |
+| GG_HR         | Assign permissions to HR department resources         |
+| GG_IT         | Assign permissions to IT department resources         |
+| GG_Management | Assign permissions to Management resources            |
+| GG_Sales      | Assign permissions to Sales department resources      |
 
 ![Security groups](screenshots/security-groups.png)
 
@@ -70,55 +69,54 @@ to shared resources and other network services.
 Distribution groups are used to organize recipients
 for email communication.
 
-| Group | Purpose |
-|---|---|
-| DL_Accounting | Assign permissions to Accounting resources |
-| DL_HR | Assign permissions to HR resources |
-| DL_IT | Assign permissions to IT resources |
-| DL_Management | Assign permissions to Management resources |
-| DL_Sales | Assign permissions to Sales resources |
+| Group         | Purpose                                  |
+| ------------- | ---------------------------------------- |
+| DL_Accounting | Email list for the Accounting department |
+| DL_HR         | Email list for the HR department         |
+| DL_IT         | Email list for the IT department         |
+| DL_Management | Email list for the Management department |
+| DL_Sales      | AssEmail list for the Sales department   |
 
 ![Distribution groups](screenshots/distribution-groups.png)
 
 #### Naming Convention
 
-- `DL` = Domain Local Group
+- `DL` = Distribution List
 - Department name = Associated department
 
 ## User Group Membership
 
-| Username | Display Name | Department | Group Membership |
-|---|---|---|---|
-| natasharomanoff | Natasha Romanoff | Accounting | GG_Accounting |
-| steverogers | Steve Rogers | Accounting | GG_Accounting |
-| tonystark | Tony Stark | Accounting | GG_Accounting |
-| hankschrader | Hank Schrader | HR | GG_HR |
-| jessepinkman | Jesse Pinkman | HR | GG_HR |
-| walterwhite | Walter White | HR | GG_HR |
-| harrypotter | Harry Potter | IT | GG_IT |
-| hermionegranger | Hermione Granger | IT | GG_IT |
-| ronweasley | Ron Weasley | IT | GG_IT |
-| anakinskywalker | Anakin Skywalker | Management | GG_Management |
-| leiaorgana | Leia Organa | Management | GG_Management |
-| lukeskywalker | Luke Skywalker | Management | GG_Management |
-| dwightschrute | Dwight Schrute | Sales | GG_Sales |
-| jimhalpert | Jim Halpert | Sales | GG_Sales |
-| michaelscott | Michael Scott | Sales | GG_Sales |
+| Username        | Display Name     | Department | Group Membership |
+| --------------- | ---------------- | ---------- | ---------------- |
+| natasharomanoff | Natasha Romanoff | Accounting | GG_Accounting    |
+| steverogers     | Steve Rogers     | Accounting | GG_Accounting    |
+| tonystark       | Tony Stark       | Accounting | GG_Accounting    |
+| hankschrader    | Hank Schrader    | HR         | GG_HR            |
+| jessepinkman    | Jesse Pinkman    | HR         | GG_HR            |
+| walterwhite     | Walter White     | HR         | GG_HR            |
+| harrypotter     | Harry Potter     | IT         | GG_IT            |
+| hermionegranger | Hermione Granger | IT         | GG_IT            |
+| ronweasley      | Ron Weasley      | IT         | GG_IT            |
+| anakinskywalker | Anakin Skywalker | Management | GG_Management    |
+| leiaorgana      | Leia Organa      | Management | GG_Management    |
+| lukeskywalker   | Luke Skywalker   | Management | GG_Management    |
+| dwightschrute   | Dwight Schrute   | Sales      | GG_Sales         |
+| jimhalpert      | Jim Halpert      | Sales      | GG_Sales         |
+| michaelscott    | Michael Scott    | Sales      | GG_Sales         |
 
 ![Accounting users](screenshots/accounting-users.png)
 
 ## Group Nesting
 
-Global Groups are added to their corresponding Domain Local Groups
-to simplify resource permission management.
+Global Groups are added to the matching distribution lists so department members receive its email.
 
-| Global Group | Domain Local Group |
-|---|---|
-| GG_Accounting | DL_Accounting |
-| GG_HR | DL_HR |
-| GG_IT | DL_IT |
-| GG_Management | DL_Management |
-| GG_Sales | DL_Sales |
+| Global Group  | Distribution Group |
+| ------------- | ------------------ |
+| GG_Accounting | DL_Accounting      |
+| GG_HR         | DL_HR              |
+| GG_IT         | DL_IT              |
+| GG_Management | DL_Management      |
+| GG_Sales      | DL_Sales           |
 
 ![Group memberships](screenshots/group-memberships.png)
 
@@ -126,7 +124,7 @@ to simplify resource permission management.
 
 - 5 departments
 - 15 user accounts
-- 5 Global Security Groups
+- 5 Distribution Groups
 - 5 Domain Local Security Groups
 - 3 users per department
 

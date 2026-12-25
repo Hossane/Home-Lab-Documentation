@@ -1,4 +1,3 @@
-
 # Infrastructure
 
 ## Overview
@@ -8,16 +7,25 @@ virtualization, Windows Server administration, and enterprise IT infrastructure.
 
 ## Technologies
 
-| Technology | Purpose |
-|---|---|
-| Oracle VirtualBox | Virtualization platform |
-| Windows Server | Active Directory infrastructure |
+| Technology        | Purpose                         |
+| ----------------- | ------------------------------- |
+| Oracle VirtualBox | Virtualization platform         |
+| Windows Server    | Active Directory infrastructure |
+| Debian 13         |                                 |
 
 ## Virtual Machines
 
-| VM Name | Operating System | Role | Status |
-|---|---|---|---|
-| DC01 | Windows Server | Domain Controller | Completed |
+| VM Name | Operating System | Role              | Status    |
+| ------- | ---------------- | ----------------- | --------- |
+| DC01    | Windows Server   | Domain Controller | Completed |
+
+## Physical Machines
+
+| Hostname | Operating System | Role         | Status      |
+| -------- | ---------------- | ------------ | ----------- |
+| homelab  | Debian 13        | Linux server | In progress |
+
+See [Debian Server](../debian-server/README.md) for more details.
 
 ## Current Implementation
 

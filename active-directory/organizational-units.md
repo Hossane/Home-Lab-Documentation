@@ -1,4 +1,3 @@
-
 # Organizational Units
 
 ## Overview
@@ -33,22 +32,24 @@ HTWS.local
         ├── Management
         └── Sales
 ```
+
 ![OU Hierarchy](screenshots/OU-hierarchy.png)
 ![Department OU](screenshots/department-OU.png)
 
 ## OU Descriptions
 
-| OU | Purpose |
-|---|---|
-| HomeLab | Main organizational container |
-| Users | Contains employee user accounts |
-| Accounting | Contains Accounting department users |
-| HR | Contains Human Resources department users |
-| IT | Contains Information Technology department users |
-| Management | Contains Management department users |
-| Sales | Contains Sales department users |
-| Groups | Contains organizational security and distribution groups |
-| Computers | Contains computer accounts |
+| OU         | Purpose                                                  |
+| ---------- | -------------------------------------------------------- |
+| Company    | Main organizational container                            |
+| Users      | Contains employee user accounts                          |
+| Accounting | Contains Accounting department users                     |
+| HR         | Contains Human Resources department users                |
+| IT         | Contains Information Technology department users         |
+| Management | Contains Management department users                     |
+| Sales      | Contains Sales department users                          |
+| Groups     | Contains organizational security and distribution groups |
+| Computers  | Contains computer accounts                               |
+| Servers    | Contains server computer accounts                        |
 
 ## Design Decisions
 

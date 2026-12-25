@@ -1,4 +1,3 @@
-
 # Active Directory
 
 ## Overview
@@ -12,12 +11,12 @@ and centralized directory management.
 
 ## Environment
 
-| Component | Configuration |
-|---|---|
-| Operating System | Windows Server |
-| Virtualization | Oracle VirtualBox |
-| Domain Name | homelab.local |
-| Server Hostname | DC01 |
+| Component         | Configuration                    |
+| ----------------- | -------------------------------- |
+| Operating System  | Windows Server                   |
+| Virtualization    | Oracle VirtualBox                |
+| Domain Name       | HTWS.local                       |
+| Server Hostname   | DC01                             |
 | Directory Service | Active Directory Domain Services |
 
 ## Implementation
@@ -32,8 +31,6 @@ and centralized directory management.
 
 Created Organizational Units to organize directory objects.
 
-Document the OU hierarchy and explain the purpose of each OU.
-
 See [Organizational Units](organizational-units.md).
 
 ### 3. Users and Groups
@@ -45,14 +42,7 @@ and manage access.
 
 See [Users and Groups](users-and-groups.md).
 
-### 4. Group Policy
-
-Document any Group Policy Objects (GPOs) configured to manage
-user and computer settings.
-
 ## Testing and Verification
-
-Document how the environment was tested.
 
 - Verified domain configuration.
 - Verified user account creation.
@@ -60,11 +50,11 @@ Document how the environment was tested.
 - Verified OU organization.
 - Tested relevant permissions.
 
-## Challenges and Troubleshooting
+<!-- ## Challenges and Troubleshooting
 
 | Issue | Resolution |
-|---|---|
-| | |
+| ----- | ---------- |
+|       |            | -->
 
 ## Future Improvements
 
