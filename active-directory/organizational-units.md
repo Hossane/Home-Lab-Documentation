@@ -55,7 +55,7 @@ HTWS.local
 
 - **Departmental organization:** User accounts are organized according to their respective departments.
 - **Separation of objects:** Users, groups, and computers are maintained in separate OUs.
-- **Centralized structure:** All organizational OUs are contained under the HomeLab OU.
+- **Centralized structure:** All organizational OUs are contained under the Company OU.
 - **Scalability:** The hierarchy can be expanded as additional departments and resources are introduced.
 
 ## Group Policy Considerations

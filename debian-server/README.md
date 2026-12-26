@@ -10,13 +10,13 @@ the server remotely from a Windows computer over SSH.
 
 ## Environment
 
-| Component        | Configuration      |
-| ---------------- | ------------------ |
-| Hardware         | Dell laptop        |
-| Operating System | Debian 13          |
-| Hostname         | homelab            |
-| Remote Access    | OpenSSH server     |
-| Client           | Windows PowerShell |
+| Component        | Configuration             |
+| ---------------- | ------------------------- |
+| Hardware         | Dell Latitude E5250       |
+| Operating System | Debian 13                 |
+| Hostname         | homelab                   |
+| Remote Access    | OpenSSH server, Tailscale |
+| Client           | Windows PowerShell        |
 
 ## Implementation
 
@@ -55,7 +55,37 @@ sudo systemctl enable --now ssh
 Connected from Windows PowerShell:
 
 ```powershell
-ssh hossane@192.168.1.178
+ssh <username>@<server-ip>
+```
+
+### 4. SSH Key Authentication
+
+Created an Ed25519 key pair on Windows, protected with a passphrase,
+and added the public key to the server.
+
+```powershell
+ssh-keygen -t ed25519
+type $HOME\.ssh\id_ed25519.pub | ssh <username>@<server-ip> "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+```
+
+### 5. Remote Access with Tailscale
+
+Installed Tailscale on the server and the Windows computer. This allows
+SSH access from any network without opening a port on the router.
+
+```bash
+curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up
+```
+
+Key expiry was disabled for the server so it stays connected while unattended.
+
+### 6. Unattended Operation
+
+Disabled sleep so the server stays reachable.
+
+```bash
+sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
 ```
 
 ## Testing and Verification
@@ -63,12 +93,15 @@ ssh hossane@192.168.1.178
 - Verified that `apt update` completed without signature errors.
 - Verified that the SSH service was running.
 - Verified remote login from Windows PowerShell.
+- Verified SSH key authentication.
+- Rebooted the server and reconnected from a phone hotspot over Tailscale.
 
 ## Challenges and Troubleshooting
 
 | Issue                                                                                                   | Cause                                                                                                                    | Resolution                                                            |
 | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
 | `apt update` rejected every repository with `OpenPGP signature verification failed` and `is not signed` | The system clock was set in the past, so valid signatures appeared to come from the future (`Not live until 2026-12-24`) | Corrected the clock with `date -s`, then enabled time synchronization |
+| SSH failed with `Connection timed out`                                                                  | The two machines' addresses were on different subnets, and the server's IP address had changed                           | Used the server's current IP address, then set up Tailscale           |
 
 **Lesson learned:** Check the system clock before troubleshooting
 signing keys or repositories. Signature checks were left enabled
@@ -76,7 +109,8 @@ throughout instead of being bypassed.
 
 ## Future Improvements
 
-- Reserve a fixed IP address for the server in the router.
-- Configure SSH key authentication and disable password login.
+- Disable SSH password login.
 - Configure a host firewall.
-- Check whether the clock survives a power-off, which would rule out a failing CMOS battery.
+- Enable automatic security updates.
+- Test automatic startup after a power outage.
+- Deploy services with Docker.

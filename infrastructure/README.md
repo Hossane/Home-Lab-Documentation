@@ -11,7 +11,8 @@ virtualization, Windows Server administration, and enterprise IT infrastructure.
 | ----------------- | ------------------------------- |
 | Oracle VirtualBox | Virtualization platform         |
 | Windows Server    | Active Directory infrastructure |
-| Debian 13         |                                 |
+| Debian 13         | Physical Linux server           |
+| Tailscale         | Remote access between networks  |
 
 ## Virtual Machines
 
@@ -38,6 +39,14 @@ See [Debian Server](../debian-server/README.md) for more details.
 - Configured security groups.
 
 See [Active Directory](../active-directory/README.md) for more details.
+
+### Debian Server
+
+- Installed Debian 13 on a Dell laptop.
+- Configured SSH key authentication from Windows.
+- Configured remote access with Tailscale.
+
+See [Debian Server](../debian-server/README.md) for more details.
 
 ## Future Improvements
 

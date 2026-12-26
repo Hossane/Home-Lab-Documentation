@@ -31,11 +31,11 @@ departmental OUs under the Users OU.
 User accounts follow a consistent naming convention
 to simplify identification and administration.
 
-| Attribute    | Format                | Example      |
-| ------------ | --------------------- | ------------ |
-| Username     | irst name + last name | walterwhite  |
-| Display Name | Firstname Lastname    | Walter White |
-| Department   | Department name       | HR           |
+| Attribute    | Format                 | Example      |
+| ------------ | ---------------------- | ------------ |
+| Username     | First name + last name | walterwhite  |
+| Display Name | Firstname Lastname     | Walter White |
+| Department   | Department name        | HR           |
 
 ## Groups
 
@@ -75,7 +75,7 @@ for email communication.
 | DL_HR         | Email list for the HR department         |
 | DL_IT         | Email list for the IT department         |
 | DL_Management | Email list for the Management department |
-| DL_Sales      | AssEmail list for the Sales department   |
+| DL_Sales      | Email list for the Sales department      |
 
 ![Distribution groups](screenshots/distribution-groups.png)
 
@@ -125,7 +125,7 @@ Global Groups are added to the matching distribution lists so department members
 - 5 departments
 - 15 user accounts
 - 5 Distribution Groups
-- 5 Domain Local Security Groups
+- 5 Global Security Groups
 - 3 users per department
 
 ## Future Improvements
